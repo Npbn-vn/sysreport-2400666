@@ -51,7 +51,7 @@ collect_system_info() {
 # Goi ham de ghi bao cao ra file
 collect_system_info
 
-# 5. Kiểm tra phần trăm sử dụng ổ đĩa / va in canh bao ra man hinh
+# 5. Kiểm tra phần trăm sử dụng ổ đĩa 
 DISK_USAGE=$(df -h / | awk 'NR==2 {gsub("%",""); print $5}')
 
 if [ "$DISK_USAGE" -gt 80 ]; then
