@@ -42,8 +42,17 @@ collect_system_info() {
         echo "--- 4. DANH SACH NGUOI DUNG (UID >= 1000) ---"
         # Su dung vong lap de in tung nguoi dung thoa man dieu kien
         for user in $(awk -F: '$3 >= 1000 {print $1}' /etc/passwd); do
-            echo "- $user"
-        done
+        echo "- $user"
+	done
+	echo ""
+
+	echo "--- 5. THONG TIN MANG ---"
+        echo "Dia chi IP cac card mang:"
+        ip -br addr
+        echo ""
+        echo "Cac cong dang lang nghe:"
+        ss -tuln
+        echo ""
         echo "=========================================="
     } > "$OUTPUT_FILE"
 }
