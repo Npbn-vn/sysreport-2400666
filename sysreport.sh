@@ -68,3 +68,13 @@ if [ "$DISK_USAGE" -gt 80 ]; then
 else
     echo "Ổ đĩa ổn định (${DISK_USAGE}%)"
 fi
+# Network information
+echo "" >> "$OUTPUT_FILE"
+echo "===== NETWORK INFORMATION =====" >> "$OUTPUT_FILE"
+
+echo "--- Network interfaces and IP addresses ---" >> "$OUTPUT_FILE"
+ip -br addr >> "$OUTPUT_FILE"
+
+echo "" >> "$OUTPUT_FILE"
+echo "--- Listening ports ---" >> "$OUTPUT_FILE"
+ss -tuln >> "$OUTPUT_FILE"
