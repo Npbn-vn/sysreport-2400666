@@ -78,3 +78,13 @@ ip -br addr >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 echo "--- Listening ports ---" >> "$OUTPUT_FILE"
 ss -tuln >> "$OUTPUT_FILE"
+
+# CPU temperature (safe fallback for VMs/containers)
+echo "=== CPU TEMPERATURE ==="
+if command -v sensors >/dev/null 2>&1; then
+  sensors 2>/dev/null | head -n 15
+elif [ -r /sys/class/thermal/thermal_zone0/temp ]; then
+  awk '{printf "thermal_zone0: %.1f C\n", $1/1000}' /sys/class/thermal/thermal_zone0/temp
+else
+  echo "N/A (no thermal sensor available)"
+fi
