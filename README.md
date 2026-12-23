@@ -1,4 +1,4 @@
-# Sysreport - Công cụ báo cáo hệ thống Linux
+# Sysreport - Công cụ giám sát và quản lý hệ thống Linux
 
 ## 1. Giới thiệu
 `sysreport.sh` là Bash script dùng để thu thập nhanh các thông tin vận hành của hệ thống Linux (thời gian, hostname, kernel, RAM, ổ đĩa phân vùng `/`, tiến trình, danh sách người dùng) và cảnh báo dung lượng ổ đĩa.
